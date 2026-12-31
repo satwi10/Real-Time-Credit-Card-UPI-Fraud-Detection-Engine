@@ -25,6 +25,8 @@ spring:
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:change_me_redis_local}
       timeout: 500ms
+      repositories:
+        enabled: false
 
 app:
   cors:
@@ -49,6 +51,9 @@ management:
       export:
         enabled: false
   otlp:
+    metrics:
+      export:
+        enabled: ${OTEL_METRICS_ENABLED:false}
     tracing:
       endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://127.0.0.1:4318/v1/traces}
 

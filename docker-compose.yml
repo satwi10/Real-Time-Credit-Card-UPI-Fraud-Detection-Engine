@@ -53,6 +53,7 @@ services:
     volumes:
       - ./data/raw/sample_test_cases.csv:/app/data/raw/sample_test_cases.csv:ro
     environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: ${POSTGRES_DB:-fraud_engine_087}

@@ -14,16 +14,31 @@ rules:
         - .env.example
         - docs/**
 
-  - id: project087-no-raw-sql-concatenation
+  - id: project087-no-raw-sql-concatenation-python
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute("..." + $VAR)
+          - pattern: $CURSOR.execute(f"...")
+    message: "Avoid raw SQL string concatenation or f-strings in Python. Use parameterized queries."
+    languages: [python]
+    severity: ERROR
+    paths:
+      exclude:
+        - .env.example
+        - docs/**
+
+  - id: project087-no-raw-sql-concatenation-java
     patterns:
       - pattern-either:
           - pattern: $STMT.executeQuery("..." + $VAR)
           - pattern: $STMT.executeUpdate("..." + $VAR)
-          - pattern: $CURSOR.execute("..." + $VAR)
-          - pattern: $CURSOR.execute(f"...")
-    message: "Avoid raw SQL string concatenation or f-strings. Use parameterized queries / JPA bindings."
-    languages: [java, python]
+    message: "Avoid raw SQL string concatenation in Java. Use parameterized queries / JPA bindings."
+    languages: [java]
     severity: ERROR
+    paths:
+      exclude:
+        - .env.example
+        - docs/**
 
   - id: project087-no-python-eval-exec
     pattern-either:
