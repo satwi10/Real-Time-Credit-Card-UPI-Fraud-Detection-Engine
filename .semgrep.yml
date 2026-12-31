@@ -1,13 +1,26 @@
 rules:
-  - id: project087-no-hardcoded-secrets
+  - id: project087-no-hardcoded-secrets-python
     patterns:
       - pattern-either:
           - pattern: JWT_SECRET = "..."
           - pattern: POSTGRES_PASSWORD = "..."
           - pattern: REDIS_PASSWORD = "..."
+    message: "Do not hardcode JWT secrets or database/cache passwords in Python source code. Load them from environment variables."
+    languages: [python]
+    severity: ERROR
+    paths:
+      exclude:
+        - .env.example
+        - docs/**
+
+  - id: project087-no-hardcoded-secrets-java
+    patterns:
+      - pattern-either:
           - pattern: String jwtSecret = "...";
-    message: "Do not hardcode JWT secrets or database/cache passwords in source code. Load them from environment variables or *_FILE mounts."
-    languages: [python, java]
+          - pattern: String postgresPassword = "...";
+          - pattern: String redisPassword = "...";
+    message: "Do not hardcode JWT secrets or database/cache passwords in Java source code. Load them from environment variables or *_FILE mounts."
+    languages: [java]
     severity: ERROR
     paths:
       exclude:
