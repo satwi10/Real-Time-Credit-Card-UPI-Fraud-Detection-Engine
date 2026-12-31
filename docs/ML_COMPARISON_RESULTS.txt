@@ -1,0 +1,52 @@
+=== PROJECT 087: OFFLINE MODEL COMPARISON (30% STRATIFIED TEST SPLIT) ===
+Model Version : xgb-v1.0
+Train Rows    : 3500 (Fraud=140)
+Test Rows     : 1500 (Fraud=60, Normal=1440)
+
+--- Rules Baseline (score >= 35) ---
+Caught Fraud (TP) : 49
+Missed Fraud (FN) : 11
+False Alarms (FP) : 17
+Normal OK    (TN) : 1423
+Precision         : 74.24%
+Recall            : 81.67%
+PR-AUC (Avg Prec) : 0.8196
+Brier Score       : 0.0127
+Missed frauds by scenario : {'UPI_REFUND_TRICK': 8, 'UPI_NEW_PAYEE_HIGH': 2, 'RISKY_MERCHANT': 1}
+False alarms by scenario  : {'EDGE_REAL_TRAVEL_FEE': 7, 'EDGE_FESTIVAL_SPLIT': 6, 'EDGE_SHARED_IP': 4}
+
+--- ML-only XGBoost (prob >= 0.50) ---
+Caught Fraud (TP) : 59
+Missed Fraud (FN) : 1
+False Alarms (FP) : 2
+Normal OK    (TN) : 1438
+Precision         : 96.72%
+Recall            : 98.33%
+PR-AUC (Avg Prec) : 0.9982
+Brier Score       : 0.0017
+Missed frauds by scenario : {'UPI_REFUND_TRICK': 1}
+False alarms by scenario  : {'NORMAL': 2}
+
+--- Hybrid (0.40*Rules + 0.60*ML*100 >= 35) ---
+Caught Fraud (TP) : 59
+Missed Fraud (FN) : 1
+False Alarms (FP) : 3
+Normal OK    (TN) : 1437
+Precision         : 95.16%
+Recall            : 98.33%
+PR-AUC (Avg Prec) : 0.9906
+Brier Score       : 0.0034
+Missed frauds by scenario : {'UPI_REFUND_TRICK': 1}
+False alarms by scenario  : {'NORMAL': 2, 'EDGE_REAL_TRAVEL_FEE': 1}
+
+=== CHANNEL SLICE METRICS (TEST SPLIT: CARD vs UPI) ===
+
+[Channel: CARD | Rows=764 | Fraud=26]
+  Rules Baseline (score >= 35)               | TP=25 FN= 1 FP= 4 TN= 734 | Prec= 86.21% Rec= 96.15% PR-AUC=0.9261 Brier=0.0083
+  ML-only XGBoost (prob >= 0.50)             | TP=26 FN= 0 FP= 0 TN= 738 | Prec=100.00% Rec=100.00% PR-AUC=1.0000 Brier=0.0005
+  Hybrid (0.40*Rules + 0.60*ML*100 >= 35)    | TP=26 FN= 0 FP= 0 TN= 738 | Prec=100.00% Rec=100.00% PR-AUC=1.0000 Brier=0.0019
+
+[Channel: UPI | Rows=736 | Fraud=34]
+  Rules Baseline (score >= 35)               | TP=24 FN=10 FP=13 TN= 689 | Prec= 64.86% Rec= 70.59% PR-AUC=0.7430 Brier=0.0173
+  ML-only XGBoost (prob >= 0.50)             | TP=33 FN= 1 FP= 2 TN= 700 | Prec= 94.29% Rec= 97.06% PR-AUC=0.9976 Brier=0.0028
+  Hybrid (0.40*Rules + 0.60*ML*100 >= 35)    | TP=33 FN= 1 FP= 3 TN= 699 | Prec= 91.67% Rec= 97.06% PR-AUC=0.9834 Brier=0.0048

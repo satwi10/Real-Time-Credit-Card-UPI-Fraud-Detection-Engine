@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Python / ML service
+ml-service/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Java / Spring Boot
+target/
+*.class
+
+# Frontend / Node
+node_modules/
+dist/
+build/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

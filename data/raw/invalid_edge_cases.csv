@@ -1,0 +1,8 @@
+txn_id,timestamp,channel,sender_id,receiver_id,amount,merchant_category,hour_of_day,is_night,txn_velocity_1h,small_txn_count_10m,avg_amount_30d,is_new_payee,is_new_device,is_remote_app,is_prepaid_card,location_mismatch,shared_ip_flag,old_balance,new_balance,recent_inbound_credit,is_fraud,scenario_tag
+SAMPLE001,2026-12-14T12:33:47,CARD,USR0442,mrc_grocery_24,1000,GROCERY,12,0,1,0,1500.0,0,0,0,0,0,0,,,0,0,INVALID_DUPLICATE_ID
+BAD001,2026-12-23T14:22:19,UPI,USR0301,mrc_food_13@upi,-500,FOOD,14,0,1,0,1500.0,0,0,0,0,0,0,62414.15,62914.15,0,0,INVALID_NEGATIVE_AMOUNT
+BAD002,2026-12-30T10:41:42,CARD,USR0451,mrc_grocery_60,0,GROCERY,10,0,1,0,1500.0,0,0,0,0,0,0,,,0,0,INVALID_ZERO_AMOUNT
+BAD003,2026-12-02T00:15:13,UPI,USR0490,mrc_food_37@upi,1200,FOOD,25,0,1,0,1500.0,0,0,0,0,0,0,27487.65,26287.65,0,0,INVALID_HOUR_25
+BAD004,2026-12-29T10:09:20,CARD,,mrc_grocery_23,1200,GROCERY,10,0,1,0,1500.0,0,0,0,0,0,0,,,0,0,INVALID_BLANK_SENDER
+BAD005,2026-12-25T12:09:58,CASH,USR0184,mrc_grocery_38,500,GROCERY,12,0,1,0,1500.0,0,0,0,0,0,0,48058.75,47558.75,0,0,INVALID_CHANNEL
+BOUND001,2026-12-08T03:39:11,UPI,USR0150,new_electronics_28@upi,50000.0,ELECTRONICS,3,1,1,0,1500.0,1,0,0,0,0,0,105994.19,55994.19,0,0,BOUNDARY_EXACT_50K

@@ -1,0 +1,52 @@
+{
+  "model_version": "xgb-v1.0",
+  "random_state": 42,
+  "train_rows": 3500,
+  "test_rows": 1500,
+  "features": [
+    "channel",
+    "merchant_category",
+    "amount",
+    "hour_of_day",
+    "is_night",
+    "txn_velocity_1h",
+    "small_txn_count_10m",
+    "avg_amount_30d",
+    "is_new_payee",
+    "is_new_device",
+    "is_remote_app",
+    "is_prepaid_card",
+    "location_mismatch",
+    "shared_ip_flag",
+    "old_balance",
+    "new_balance",
+    "recent_inbound_credit",
+    "amount_to_avg_ratio",
+    "balance_drain_ratio",
+    "has_balance_info"
+  ],
+  "categorical_features": [
+    "channel",
+    "merchant_category"
+  ],
+  "numeric_features": [
+    "amount",
+    "hour_of_day",
+    "is_night",
+    "txn_velocity_1h",
+    "small_txn_count_10m",
+    "avg_amount_30d",
+    "is_new_payee",
+    "is_new_device",
+    "is_remote_app",
+    "is_prepaid_card",
+    "location_mismatch",
+    "shared_ip_flag",
+    "old_balance",
+    "new_balance",
+    "recent_inbound_credit",
+    "amount_to_avg_ratio",
+    "balance_drain_ratio",
+    "has_balance_info"
+  ]
+}
