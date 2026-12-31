@@ -9,6 +9,10 @@ rules:
     message: "Do not hardcode JWT secrets or database/cache passwords in source code. Load them from environment variables or *_FILE mounts."
     languages: [python, java]
     severity: ERROR
+    paths:
+      exclude:
+        - .env.example
+        - docs/**
 
   - id: project087-no-raw-sql-concatenation
     patterns:

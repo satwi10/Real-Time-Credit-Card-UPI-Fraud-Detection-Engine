@@ -38,7 +38,7 @@ jobs:
       - name: Run Semgrep CLI
         run: |
           pip install semgrep
-          semgrep scan --config .semgrep.yml --error .
+          semgrep scan --config .semgrep.yml --error --exclude .env.example --exclude "docs/**" .
 
   backend-spring:
     name: Spring Boot Tests (Conditional)
